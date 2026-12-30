@@ -1,0 +1,5 @@
+extension/config.js
+private.json
+.env*
+node_modules/
+*.log

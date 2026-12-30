@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="360" viewBox="0 0 1120 360">
+<rect width="1120" height="360" rx="26" fill="#082f32"/>
+<g font-family="Arial,sans-serif" fill="#f3fff9">
+<text x="60" y="83" font-size="16" letter-spacing="4" fill="#abf8bc">N8N   /   CHROME   /   EUR</text>
+<text x="54" y="181" font-weight="bold" font-size="84" letter-spacing="-5">Vinted<tspan fill="#abf8bc">Radar</tspan></text>
+<text x="60" y="239" font-size="25">A price history for your next find.</text>
+<text x="60" y="294" font-size="18" fill="#9cc8c2">Self-hosted   •   Greece</text>
+<rect x="621" y="38" width="452" height="284" rx="20" fill="#124649"/>
+<text x="655" y="85" font-size="17" fill="#bdd7d3">EXAMPLE   /   Denim jacket</text>
+<text x="655" y="146" font-size="46" font-weight="bold">€45.00</text>
+<text x="931" y="142" font-size="26" fill="#abf8bc">−47.1%</text>
+<path d="M659 181H1034M659 222H1034M659 263H1034" stroke="#326063"/>
+<path d="M659 181 784 201 909 232 1034 263" fill="none" stroke="#abf8bc" stroke-width="5"/>
+<g fill="#abf8bc"><circle cx="659" cy="181" r="7"/><circle cx="784" cy="201" r="7"/><circle cx="909" cy="232" r="7"/><circle cx="1034" cy="263" r="7"/></g>
+<text x="655" y="299" font-size="16">First €85</text><text x="945" y="299" font-size="16">Low €45</text></g></svg>
