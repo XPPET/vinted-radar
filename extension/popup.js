@@ -21,7 +21,7 @@ async function start(){
   const data = await chrome.storage.local.get(null)
   if(!/^https:\/\/(www\.)?vinted\.gr\/items\/\d+/.test(tab.url||'')){
     el('p').textContent='Open a Vinted Greece listing to record a price.'
-    for(const {id,history} of Object.values(data)){
+    for(const {id,history} of Object.values(data).filter(x=>x?.history)){
       const a=document.createElement('a')
       a.href='https://www.vinted.gr/items/'+id
       a.target='_blank'
@@ -50,4 +50,5 @@ async function start(){
     await save(cents)
   }else el('p').textContent='Enter the listing price in EUR.'
 }
+el('#options').onclick=()=>chrome.runtime.openOptionsPage()
 start().catch(()=>el('p').textContent='Reload the listing and try again.')

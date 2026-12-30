@@ -1,16 +1,17 @@
 {
   "manifest_version": 3,
   "name": "VintedRadar",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "options_page": "settings.html",
   "description": "Remember price changes on Vinted Greece with local n8n.",
   "permissions": [
     "activeTab",
     "scripting",
     "storage",
-    "notifications"
+    "notifications", "alarms"
   ],
   "host_permissions": [
-    "http://localhost/*"
+    "http://localhost/*", "https://www.vinted.gr/*", "https://api.telegram.org/*"
   ],
   "background": {
     "service_worker": "worker.js"

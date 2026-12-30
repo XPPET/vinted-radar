@@ -22,4 +22,8 @@ const read=new Function('location','document',readFileSync('extension/read.js','
 const doc={querySelectorAll:()=>[{textContent:'bad'},{textContent:JSON.stringify({'@type':'Product',offers:{priceCurrency:'EUR',price:'12,50'}})}]}
 assert.deepEqual(read({href:'https://www.vinted.gr/items/345-jeans'},doc),{id:'345',cents:1250})
 assert.equal(read({href:'https://example.org/items/345'},doc),null)
+const {extract,dropText}=new Function(readFileSync('extension/monitor.js','utf8')+';return {extract,dropText}')()
+assert.equal(extract('<div data-testid="item-price"><p>9,00 €</p></div><button>10,15 €</button>','1'),900)
+assert.throws(()=>extract('<button>10,15 €</button>','1'))
+assert.match(dropText({id:'1',history:[{cents:1000},{cents:900}]}),/€10.00 → €9.00/)
 console.log('Price tracking and extraction checks passed')

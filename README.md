@@ -6,6 +6,16 @@ Was that jacket actually cheaper last week? Open the listing again and check. Vi
 
 ![From a listing visit to a Chrome price drop alert](docs/flow.svg)
 
+**Every 30 minutes while Chrome and n8n run**, the extension checks saved listings in the background. Open **Watchlist & Telegram** to add a Vinted Greece link or numeric ID without visiting the listing. Pause individual background checks from the same screen. Recorded visits also join the watchlist automatically.
+
+### Telegram alerts
+
+1. Create a dedicated bot with [BotFather](https://t.me/BotFather) using `/newbot`.
+2. Open **Watchlist & Telegram** and privately message the displayed pairing code to your new bot.
+3. Enter its token in the extension and click **Σύνδεση και δοκιμή**. Wait for the confirmation message.
+
+The token stays in local Chrome storage without additional encryption and is used only with the Telegram Bot API. Use a dedicated bot without a webhook. Alerts contain the old and new prices and listing URL. Failed sends retry on subsequent scans. Disconnecting clears pending alerts.
+
 **On each visit** the extension looks for a structured EUR price. It sends the listing ID and integer cents to your local n8n instance. Repeated prices leave the history unchanged. A lower price than the previous observation triggers a Chrome notification.
 
 **In the popup** you can see the first price, lowest price, percentage change and a chart of the last 100 price changes. Open the popup on another site to browse saved listings.
@@ -40,7 +50,7 @@ node build.mjs
 
 ## Limits and privacy
 
-- This is a visit-based tracker. It cannot see price changes between visits, prior prices, or new listings in the background. Reload after navigating within the site. Automatic extraction depends on JSON-LD Product or Open Graph price fields. Verify the amount before relying on it.
+- Background checks use public listing pages without cookies. They can miss changes between checks, during sleep, or if Vinted blocks access. They do not discover new listings. Reload after navigating within the site. Background extraction uses JSON-LD or the displayed item price. Verify the amount before relying on it.
 - A manual observation is part of the same history. A later automatic reading can replace it as the latest price.
 - Intended for one local user and occasional visits. Concurrent executions may race. Failed saves are not queued for retry. Chrome caches synced histories locally. Removing the extension clears its cache. Deleting the workflow separately removes its stored history.
 - Keep n8n on a trusted network. The random webhook path is a bearer secret, without separate authentication. Keep both generated files private. Anyone with the URL and network access can submit observations and read the history for a supplied ID.

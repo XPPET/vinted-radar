@@ -1,0 +1,20 @@
+<!doctype html><html lang="el"><meta charset="utf-8"><title>VintedRadar • Watchlist</title>
+<style>
+body{background:#082f32;color:#eafffa;font:16px/1.6 system-ui;margin:6vh auto;padding:0 20px;max-width:760px}
+section{padding:24px;margin:20px 0;background:#124649;border-radius:20px}
+a,span,output,code{color:#abf8bc}h1,h2{margin:0}input,button{padding:12px;border:0;border-radius:9px;font:inherit;margin:5px 0}input{width:60%}button{background:#abf8bc;cursor:pointer;font-weight:600}li{margin:10px 0}code{user-select:all;font-size:19px}output{display:block}
+</style>
+<h1>Vinted<span>Radar</span></h1>
+<p>Έλεγχος ανά 30 λεπτά όσο λειτουργούν Chrome και n8n. Οι αγγελίες που καταγράφεις προστίθενται αυτόματα.</p>
+<section><h2>Αγγελίες</h2>
+<input id="url" placeholder="Σύνδεσμος Vinted.gr ή ID"> <button id="add">Προσθήκη</button>
+<output id="status"></output><div id="list"></div></section>
+<section><h2>Telegram</h2>
+<p id="connection"></p>
+<div id="setup"><ol>
+<li>Στείλε <code>/newbot</code> στο <a href="https://t.me/BotFather" target="_blank">@BotFather</a> και δημιούργησε ένα ξεχωριστό bot.</li>
+<li>Στείλε στο νέο σου bot σε ιδιωτική συνομιλία τον κωδικό <code id="code"></code></li>
+<li>Βάλε εδώ το token από το BotFather. Αποθηκεύεται τοπικά στο προφίλ Chrome χωρίς πρόσθετη κρυπτογράφηση.</li></ol>
+<input id="token" type="password" autocomplete="off" placeholder="Bot token"> <button id="connect">Σύνδεση και δοκιμή</button></div>
+<button hidden id="disconnect">Αποσύνδεση</button></section>
+<script src="monitor.js"></script><script src="settings.js"></script></html>
