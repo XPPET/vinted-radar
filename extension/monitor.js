@@ -26,6 +26,6 @@ async function telegram(token,method,body){
     method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),
     redirect:'error',signal:AbortSignal.timeout(10000)})
   const data=await r.json()
-  if(!data.ok)throw Error()
+  if(!data.ok)throw Object.assign(Error('Telegram API'),{apiCode:data.error_code||r.status})
   return data.result
 }

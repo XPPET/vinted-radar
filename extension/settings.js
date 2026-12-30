@@ -1,10 +1,10 @@
 const get=id=>document.getElementById(id)
 const store=chrome.storage.local
-const code='radar-'+crypto.randomUUID().slice(0,12)
+const code=sessionStorage.pairCode ||= 'radar-'+crypto.randomUUID().slice(0,12)
 get('code').textContent=code
 async function render(){
   const data=await store.get(null)
-  get('connection').textContent=data.telegram?'Συνδεδεμένο • Σε αναμονή: '+Object.keys(data).filter(k=>k.startsWith('alert')).length:'Χωρίς σύνδεση'
+  if(data.telegram || !get('connection').textContent)get('connection').textContent=data.telegram?'✅ Συνδεδεμένο • Σε αναμονή: '+Object.keys(data).filter(k=>k.startsWith('alert')).length:'Χωρίς σύνδεση'
   get('setup').hidden=!!data.telegram
   get('disconnect').hidden=!data.telegram
   get('list').replaceChildren()
@@ -29,16 +29,47 @@ get('add').onclick=async()=>{
   get('status').textContent=r?.history?'Η παρακολούθηση ενεργοποιήθηκε.':'Δεν βρέθηκε ενεργή τιμή ή δεν απαντά το n8n.'
 }
 get('connect').onclick=async()=>{
-  const token=get('token').value.trim()
+  const token=get('token').value.replace(/\s/g,'')
+  const status=get('connection')
+  status.replaceChildren()
+  if(!/^\d+:[\w-]+$/.test(token)){
+    status.textContent='Λείπει το πλήρες token. Αντίγραψε από το BotFather μόνο το κείμενο σε μορφή αριθμοί:κλειδί.'
+    return
+  }
+  status.textContent='Έλεγχος Telegram…'
   get('connect').disabled=true
+  let step='getMe'
   try{
+    const bot=await telegram(token,'getMe',{})
+    step='getUpdates'
     const updates=await telegram(token,'getUpdates',{limit:100})
-    const chat=updates.find(u=>u.message?.chat.type==='private'&&u.message.text===code)?.message.chat.id
-    if(!chat)throw Error()
+    const chat=updates.find(u=>u.message?.chat.type==='private'&&
+      u.message.text?.trim().replace(/^\/start\s+/,'')===code)?.message.chat.id
+    if(!chat){
+      const link=document.createElement('a')
+      link.href='https://t.me/'+bot.username+'?start='+code
+      link.target='_blank'
+      link.rel='noopener noreferrer'
+      link.textContent='Άνοιξε το @'+bot.username
+      status.replaceChildren('Το token είναι σωστό. Δεν βρέθηκε ο κωδικός. ',link,
+        ' και πάτησε Start ή στείλε από το κινητό τον κωδικό που βλέπεις παρακάτω. Μετά πάτησε ξανά «Σύνδεση και δοκιμή».')
+      return
+    }
+    step='sendMessage'
     await telegram(token,'sendMessage',{chat_id:chat,text:'✅ VintedRadar • Οι ειδοποιήσεις ενεργοποιήθηκαν.'})
+    step='store'
     await store.set({telegram:{token,chat}})
+    sessionStorage.removeItem('pairCode')
     get('token').value=''
-  }catch{get('connection').textContent='Έλεγξε το token και στείλε τον τρέχοντα κωδικό στο νέο bot.'}
+    await render()
+  }catch(e){
+    const errors={401:'Το Telegram απέρριψε το token. Αντίγραψέ το ξανά από το BotFather.',
+      404:'Το Telegram δεν αναγνωρίζει αυτό το token.',
+      409:'Άλλη εφαρμογή ή webhook χρησιμοποιεί αυτό το bot. Χρησιμοποίησε ξεχωριστό bot.',
+      403:'Το bot δεν μπορεί να στείλει μήνυμα. Έλεγξε αν το έχεις μπλοκάρει.',
+      429:'Πάρα πολλές προσπάθειες. Περίμενε λίγο και δοκίμασε ξανά.'}
+    status.textContent=errors[e.apiCode]||('Αποτυχία στο '+step+' ('+(e.apiCode||'σύνδεση ή τοπική αποθήκευση')+').')
+  }
   finally{get('connect').disabled=false}
 }
 get('disconnect').onclick=async()=>{
